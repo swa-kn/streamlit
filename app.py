@@ -95,12 +95,8 @@ page  = st.sidebar.radio("Navigate", pages)
 st.sidebar.markdown("---")
 st.sidebar.markdown("**LLM Settings**")
 
-mock_llm = st.sidebar.toggle("🧪 Mock LLM (no API key needed)", value=False,
-                               help="Use deterministic mock responses for testing")
-if mock_llm:
-    os.environ["MOCK_LLM"] = "true"
-else:
-    os.environ.pop("MOCK_LLM", None)
+# Remove any leftover mock flag from env
+os.environ.pop("MOCK_LLM", None)
 
 provider = st.sidebar.radio(
     "LLM Provider",
