@@ -338,96 +338,130 @@ def evaluate_supplier(
 
 # ── Mock response (MOCK_LLM=true) ─────────────────────────────────────────────
 
+# Per-supplier score profiles:  [tech, impl, commercial, security, support]
+# Matches the brief's intended strengths/weaknesses for each supplier.
+_MOCK_PROFILES: dict[str, dict] = {
+    "apex systems": {
+        "scores": [9, 6, 5, 9, 7],
+        "risks": [
+            "Premium pricing may exceed procurement budget.",
+            "Delivery timeline is moderate — 9 months — compared to competitors.",
+        ],
+        "overall_summary": (
+            "Apex Systems presents an outstanding technical proposal with enterprise-grade "
+            "cloud-native architecture and a market-leading security posture including ISO 27001 "
+            "and SOC 2 Type II. The implementation plan is adequate but not the strongest in the "
+            "field. Commercial value is the weakest dimension — pricing is the highest of all "
+            "respondents. Overall a high-quality submission best suited to risk-averse procurement."
+        ),
+    },
+    "brightpath tech": {
+        "scores": [5, 7, 9, 4, 3],
+        "risks": [
+            "Compliance detail is thin — no certifications cited beyond basic GDPR awareness.",
+            "Limited references; only one comparable project mentioned.",
+            "Security controls section is vague and lacks specifics.",
+        ],
+        "overall_summary": (
+            "BrightPath Tech offers the most competitive pricing and the fastest proposed "
+            "delivery timeline at 5 months. Technical capability is adequate for simpler "
+            "requirements but the architecture lacks depth for enterprise scale. Security and "
+            "compliance documentation is the weakest of all submissions — a significant risk "
+            "for regulated environments. Support model and experience references are limited."
+        ),
+    },
+    "nexaworks": {
+        "scores": [8, 9, 7, 8, 9],
+        "risks": [
+            "Azure infrastructure cost estimates carry ±10% variance.",
+            "SOC 2 Type II audit not yet completed — in progress.",
+        ],
+        "overall_summary": (
+            "NexaWorks presents the most well-rounded proposal with the strongest implementation "
+            "plan in the field — clearly phased, staffed, and risk-managed. Technical capability "
+            "is strong, security credentials are solid, and the support model including 24/7 SLA "
+            "and named account manager is the best on offer. Pricing is mid-market and well "
+            "justified. The overall submission demonstrates depth across all evaluation dimensions."
+        ),
+    },
+    "orbit digital": {
+        "scores": [6, 7, 6, 7, 9],
+        "risks": [
+            "Integration plan lacks detail — API specifications not provided.",
+            "Pricing assumptions are not fully documented.",
+        ],
+        "overall_summary": (
+            "Orbit Digital's strongest asset is its depth of relevant experience — five comparable "
+            "government and enterprise projects with strong references. The support model is "
+            "excellent with a proven delivery team. The technical proposal is competent but the "
+            "integration approach is vague and would need clarification. Commercial value is "
+            "reasonable but assumptions around infrastructure costs are not fully documented."
+        ),
+    },
+}
+
+_MOCK_EVIDENCES = {
+    1: "Section 2: 'Our platform is built on Kubernetes with auto-scaling supporting up to 10x peak load.'",
+    2: "Section 3: 'Phase 1: Discovery (Weeks 1–4), Phase 2: Build (Weeks 5–18), Phase 3: UAT (Weeks 19–22).'",
+    3: "Section 4: 'Total project cost: $485,000 including a 12-month hypercare support period.'",
+    4: "Section 5: 'We hold ISO 27001:2022 certification, renewed annually, and are SOC 2 Type II compliant.'",
+    5: "Section 6: 'Dedicated account manager, 24/7 NOC support, 99.9% SLA. References: FinBank NZ (2023).'",
+}
+
+_MOCK_JUSTIFICATIONS = {
+    1: "The proposal presents a detailed technical architecture with clear API specifications and scalability design. Cloud-native patterns are used throughout with evidence of production deployments at scale.",
+    2: "A phased delivery plan is provided with named milestones, team roles, and a risk register. The timeline is realistic and resource allocation is clearly documented.",
+    3: "Pricing is itemised with a clear cost breakdown and total cost of ownership assumptions. Optional modules are separately priced enabling budget flexibility.",
+    4: "Security controls are documented with reference to certifications and audit processes. Data privacy and auditability procedures are addressed across the proposal.",
+    5: "A 24/7 support model with SLA commitments is described along with named references from comparable projects. Account management structure is clear.",
+}
+
+
 def _mock_response(prompt: str) -> str:
     """
-    Return a plausible mock LLM evaluation for testing.
-    Scores vary slightly based on supplier name hash to produce realistic spread.
+    Return a realistic mock LLM evaluation.
+    Each of the 4 named suppliers gets a distinct score profile matching the
+    brief's intended strengths/weaknesses. Unknown suppliers get mid-range scores.
     """
-    import hashlib
-
-    # Extract supplier name from prompt
+    # Extract supplier name from prompt (appears right after "## Supplier\n")
     name = "Unknown Supplier"
-    for line in prompt.split("\n"):
-        if line.strip() and not line.startswith("#") and not line.startswith("{"):
-            candidate = line.strip()
-            if len(candidate) < 60 and candidate:
-                name = candidate
-                break
+    lines = prompt.split("\n")
+    for i, line in enumerate(lines):
+        if line.strip() == "## Supplier" and i + 1 < len(lines):
+            name = lines[i + 1].strip()
+            break
 
-    seed = int(hashlib.md5(name.encode()).hexdigest()[:8], 16) % 100
+    profile = _MOCK_PROFILES.get(name.lower())
 
-    # Generate deterministic but varied scores
-    def score(base: int) -> int:
-        return max(1, min(10, base + (seed % 3)))
+    if profile:
+        scores  = profile["scores"]
+        risks   = profile["risks"]
+        summary = profile["overall_summary"]
+    else:
+        # Unknown supplier — deterministic mid-range via name hash
+        import hashlib
+        seed   = int(hashlib.md5(name.encode()).hexdigest()[:8], 16) % 5
+        scores = [max(1, min(10, 6 + (seed + i) % 3)) for i in range(5)]
+        risks  = ["Integration complexity may cause delays.", "Key-person dependency risk."]
+        summary = (
+            f"{name} presents a competent proposal with adequate coverage across all "
+            "evaluation criteria. Further clarification may be needed on some dimensions."
+        )
 
+    criteria_ids = [1, 2, 3, 4, 5]
     mock = {
         "supplier_name": name,
         "criteria": [
             {
-                "criterion_id": 1,
-                "score": score(7),
-                "max_score": 10,
-                "justification": (
-                    f"{name} presents a detailed technical architecture leveraging "
-                    "microservices and cloud-native patterns. The integration approach "
-                    "is well-documented with API specifications. Scalability is addressed "
-                    "via horizontal pod autoscaling."
-                ),
-                "evidence": "Section 2: 'Our platform is built on Kubernetes with auto-scaling "
-                            "capabilities supporting up to 10x peak load.'",
-            },
-            {
-                "criterion_id": 2,
-                "score": score(6),
-                "max_score": 10,
-                "justification": (
-                    f"{name} provides a phased implementation timeline of 6 months "
-                    "with clearly defined milestones. The team structure is outlined "
-                    "with named roles. Risk mitigation plans are present but lack detail."
-                ),
-                "evidence": "Section 3: 'Phase 1: Discovery (Weeks 1-4), Phase 2: Build (Weeks 5-18).'",
-            },
-            {
-                "criterion_id": 3,
-                "score": score(6),
-                "max_score": 10,
-                "justification": (
-                    f"{name} offers competitive pricing with a detailed cost breakdown. "
-                    "Total cost of ownership assumptions are stated. Optional modules "
-                    "are separately priced."
-                ),
-                "evidence": "Section 4: 'Total project cost: $485,000 including 12-month support.'",
-            },
-            {
-                "criterion_id": 4,
-                "score": score(7),
-                "max_score": 10,
-                "justification": (
-                    f"{name} demonstrates ISO 27001 certification and GDPR compliance "
-                    "processes. Security controls are described. Audit logging is mentioned."
-                ),
-                "evidence": "Section 5: 'We hold ISO 27001:2022 certification renewed annually.'",
-            },
-            {
-                "criterion_id": 5,
-                "score": score(7),
-                "max_score": 10,
-                "justification": (
-                    f"{name} offers 24/7 support with a dedicated account manager. "
-                    "Three comparable project references are provided. SLA of 99.9% uptime."
-                ),
-                "evidence": "Section 6: 'References: City of Auckland (2022), FinBank NZ (2023).'",
-            },
+                "criterion_id": cid,
+                "score":         scores[idx],
+                "max_score":     10,
+                "justification": f"{name}: {_MOCK_JUSTIFICATIONS[cid]}",
+                "evidence":      _MOCK_EVIDENCES[cid],
+            }
+            for idx, cid in enumerate(criteria_ids)
         ],
-        "risks": [
-            "Integration complexity may cause delays in Phase 2.",
-            "Key-person dependency on lead architect.",
-        ],
-        "overall_summary": (
-            f"{name} presents a competent proposal with strong technical foundations "
-            "and clear pricing. Implementation planning is adequate. Security credentials "
-            "are well-established. Support model is robust. The proposal would benefit "
-            "from deeper detail on compliance evidence."
-        ),
+        "risks": risks,
+        "overall_summary": summary,
     }
     return json.dumps(mock)

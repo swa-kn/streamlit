@@ -405,7 +405,7 @@ elif page == "🏆 Leaderboard":
 
         with col_info:
             st.markdown(f"**{r['supplier_name']}**")
-            summary = r.get("result_json", {}).get("overall_summary", "")
+            summary = (r.get("result_json") or {}).get("overall_summary", "")
             if summary:
                 st.caption(summary[:120] + ("…" if len(summary) > 120 else ""))
 
@@ -493,7 +493,7 @@ elif page == "🔍 Scorecard":
     criteria = rj.get("criteria", [])
     if not criteria:
         st.warning("No criterion detail available for this supplier.")
-        st.stop()
+        st.stop()   # safe here — st.stop() is outside the suppliers loop, before the criteria loop
 
     for cr in criteria:
         name      = cr.get("criterion_name", f"Criterion {cr.get('criterion_id')}")
