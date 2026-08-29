@@ -1,0 +1,157 @@
+{
+  "rfp_run_id": "a3f8e291-4c12-4b7a-9d01-f2bc345e6a78",
+  "created_at": "2024-07-15T09:32:14+00:00",
+  "status": "completed",
+  "suppliers": [
+    {
+      "final_rank": 1,
+      "supplier_name": "NexaWorks",
+      "submission_date": "2024-07-10",
+      "experience_rating": 4.5,
+      "absolute_score": 78.5,
+      "ppi": 97.34,
+      "detail": {
+        "rfp_run_id": "a3f8e291-4c12-4b7a-9d01-f2bc345e6a78",
+        "supplier_name": "NexaWorks",
+        "overall_summary": "NexaWorks presents a comprehensive and well-structured proposal built on a proven delivery methodology. The technical architecture is sound and leverages Azure's enterprise-grade managed services. Implementation planning is the standout strength with clear phases, named staff, and a risk register. Security credentials are strong. The proposal represents excellent value at $685,000.",
+        "risks": [
+          "SOC 2 Type II not yet completed — may be a procurement blocker",
+          "Azure infrastructure cost estimates carry ±10% variance"
+        ],
+        "warnings": [],
+        "criteria": [
+          {
+            "criterion_id": 1,
+            "criterion_name": "Technical Capability",
+            "score": 8,
+            "max_score": 10,
+            "weight": 30.0,
+            "benchmark_score": 9,
+            "criterion_gap": -1.0,
+            "relative_performance": 88.89,
+            "justification": "NexaWorks proposes a well-designed medallion architecture on Azure Data Lake Storage Gen2 with Delta Lake providing ACID transactions and time-travel. Azure Synapse Analytics and Purview cover analytics and governance respectively. The solution has been validated at 200TB+ scale.",
+            "evidence": "Section 2: 'Azure Data Factory (ADF) orchestrates all ingestion pipelines with 247 pre-built connectors covering all 12 of the client\u2019s existing systems.'"
+          },
+          {
+            "criterion_id": 2,
+            "criterion_name": "Implementation Plan",
+            "score": 9,
+            "max_score": 10,
+            "weight": 20.0,
+            "benchmark_score": 9,
+            "criterion_gap": 0.0,
+            "relative_performance": 100.0,
+            "justification": "The NexaDeliver\u2122 framework defines 6 discrete phases with named owners, specific deliverables, and a formal risk register in Jira. Team roles are all confirmed and available. The 7.5-month timeline is credible and includes a UAT hardening phase.",
+            "evidence": "Section 3 table: Phase 3 'Core Ingestion — All 12 source connectors, Bronze layer, data quality framework — Data Engineering team'"
+          },
+          {
+            "criterion_id": 3,
+            "criterion_name": "Commercial Value",
+            "score": 7,
+            "max_score": 10,
+            "weight": 20.0,
+            "benchmark_score": 8,
+            "criterion_gap": -1.0,
+            "relative_performance": 87.5,
+            "justification": "The cost table is itemised by phase at a transparent daily rate of $1,800. Infrastructure costs are separated and estimated clearly. No upfront payment required. Total $685,000 is mid-range. The daily rate assumption is explicit.",
+            "evidence": "Section 4: 'All rates are fixed. Infrastructure cost is estimated based on the client\u2019s stated data volumes; actual cost may vary \u00b110%.'"
+          },
+          {
+            "criterion_id": 4,
+            "criterion_name": "Security & Compliance",
+            "score": 8,
+            "max_score": 10,
+            "weight": 20.0,
+            "benchmark_score": 9,
+            "criterion_gap": -1.0,
+            "relative_performance": 88.89,
+            "justification": "ISO 27001:2022 is held. SOC 2 Type II is in progress. CREST penetration test was completed November 2023 with all findings remediated. Azure Defender, Private Endpoints, and Purview classification are all referenced.",
+            "evidence": "Section 5: 'NexaWorks holds ISO 27001:2022 (Cert #NW-ISO-2023-0088) and is currently undergoing SOC 2 Type II audit (expected completion Q3 2024).'"
+          },
+          {
+            "criterion_id": 5,
+            "criterion_name": "Support & Experience",
+            "score": 9,
+            "max_score": 10,
+            "weight": 10.0,
+            "benchmark_score": 9,
+            "criterion_gap": 0.0,
+            "relative_performance": 100.0,
+            "justification": "NexaCare Pro Support offers 24/7 monitoring, P1 < 30 minutes, and a dedicated Technical Account Manager in the same timezone. Four comparable references are listed including public sector and financial services.",
+            "evidence": "Section 6: 'References: NZ Ministry of Transport — enterprise data lakehouse, $820K, delivered on time, 2022'"
+          }
+        ],
+        "tie_break_explanation": "**Tie-break rules applied (in priority order):**\n1. Higher PPI (Peer Performance Index) ranked first\n2. Earlier submission date ranked higher\n3. Higher historical experience rating ranked higher\n4. Supplier name in ascending alphabetical order\n\n**Final order:**\n  Rank 1: NexaWorks (PPI=97.34, date=2024-07-10, exp=4.5)\n  Rank 2: Apex Systems (PPI=94.12, date=2024-07-08, exp=4.0)\n  Rank 3: Orbit Digital (PPI=88.67, date=2024-07-12, exp=4.8)\n  Rank 4: BrightPath Tech (PPI=61.23, date=2024-07-05, exp=2.5)"
+      }
+    },
+    {
+      "final_rank": 2,
+      "supplier_name": "Apex Systems",
+      "submission_date": "2024-07-08",
+      "experience_rating": 4.0,
+      "absolute_score": 76.8,
+      "ppi": 94.12,
+      "detail": {
+        "overall_summary": "Apex Systems delivers the strongest technical proposal with proven cloud-native architecture, ISO 27001 and SOC 2 Type II, and comprehensive security controls. The implementation plan is structured but longer at 9 months. Pricing at $1.37M is the highest in this round. Support model is excellent.",
+        "risks": [
+          "Premium pricing significantly above peer median",
+          "9-month delivery is the longest proposed timeline"
+        ],
+        "criteria": [
+          { "criterion_id": 1, "criterion_name": "Technical Capability",  "score": 9, "max_score": 10, "weight": 30.0, "benchmark_score": 9, "criterion_gap": 0.0,  "relative_performance": 100.0, "justification": "Best-in-class Kafka+Iceberg+Trino architecture.", "evidence": "Section 2: 'load-tested at 10x peak capacity with sub-200ms P99 query latency'" },
+          { "criterion_id": 2, "criterion_name": "Implementation Plan",   "score": 7, "max_score": 10, "weight": 20.0, "benchmark_score": 9, "criterion_gap": -2.0, "relative_performance": 77.78, "justification": "Phased 9-month plan is structured but lacks named staff CVs.", "evidence": "Section 3: 'Phase 1: Discovery & Design Weeks 1–5'" },
+          { "criterion_id": 3, "criterion_name": "Commercial Value",      "score": 5, "max_score": 10, "weight": 20.0, "benchmark_score": 8, "criterion_gap": -3.0, "relative_performance": 62.5,  "justification": "Highest price at $1.37M; fixed price is a positive.", "evidence": "Section 4 cost table: 'TOTAL $1,369,000'" },
+          { "criterion_id": 4, "criterion_name": "Security & Compliance", "score": 9, "max_score": 10, "weight": 20.0, "benchmark_score": 9, "criterion_gap": 0.0,  "relative_performance": 100.0, "justification": "ISO 27001:2022 + SOC 2 Type II held. Zero critical pen test findings.", "evidence": "Section 5: 'ISO 27001:2022 certification (Cert #IS-2024-00341)'" },
+          { "criterion_id": 5, "criterion_name": "Support & Experience",  "score": 8, "max_score": 10, "weight": 10.0, "benchmark_score": 9, "criterion_gap": -1.0, "relative_performance": 88.89, "justification": "24/7 P1 15-min SLA; three strong references.", "evidence": "Section 6: 'Global Bank Corp (data lakehouse, 2022–2023, $1.8M)'" }
+        ]
+      }
+    },
+    {
+      "final_rank": 3,
+      "supplier_name": "Orbit Digital",
+      "submission_date": "2024-07-12",
+      "experience_rating": 4.8,
+      "absolute_score": 68.4,
+      "ppi": 88.67,
+      "detail": {
+        "overall_summary": "Orbit Digital brings exceptional experience and references, including ANZ Banking Group and NZ Police. The GCP-based solution is proven at scale. However, the integration plan is vague ('to be finalised in Phase 1') and the proposal relies heavily on past work rather than tailored solution design. Medium pricing at $780K plus infrastructure at actuals.",
+        "risks": [
+          "Integration design deferred to Phase 1 — scope risk",
+          "Infrastructure billed at actuals adds cost uncertainty",
+          "ISO 27001 still on 2013 standard"
+        ],
+        "criteria": [
+          { "criterion_id": 1, "criterion_name": "Technical Capability",  "score": 7, "max_score": 10, "weight": 30.0, "benchmark_score": 9, "criterion_gap": -2.0, "relative_performance": 77.78, "justification": "BigQuery + Dataflow is proven but integration design is deferred.", "evidence": "Section 2: 'specific integration design will be finalised during Phase 1 discovery'" },
+          { "criterion_id": 2, "criterion_name": "Implementation Plan",   "score": 6, "max_score": 10, "weight": 20.0, "benchmark_score": 9, "criterion_gap": -3.0, "relative_performance": 66.67, "justification": "High-level 4-phase plan; team names not confirmed.", "evidence": "Section 3: 'Specific names and CVs will be confirmed at contract stage'" },
+          { "criterion_id": 3, "criterion_name": "Commercial Value",      "score": 6, "max_score": 10, "weight": 20.0, "benchmark_score": 8, "criterion_gap": -2.0, "relative_performance": 75.0,  "justification": "$780K services plus infrastructure at actuals adds uncertainty.", "evidence": "Section 4: 'Infrastructure costs are billed monthly at actuals'" },
+          { "criterion_id": 4, "criterion_name": "Security & Compliance", "score": 7, "max_score": 10, "weight": 20.0, "benchmark_score": 9, "criterion_gap": -2.0, "relative_performance": 77.78, "justification": "ISO 27001:2013 (not 2022 yet). SOC 2 Type I only. Two medium findings in 2023.", "evidence": "Section 5: 'holds ISO 27001:2013 certification and is in the process of upgrading to the 2022 standard'" },
+          { "criterion_id": 5, "criterion_name": "Support & Experience",  "score": 9, "max_score": 10, "weight": 10.0, "benchmark_score": 9, "criterion_gap": 0.0,  "relative_performance": 100.0, "justification": "Strongest reference list: ANZ, Telecom NZ, Fonterra, NZ Police. 24/7 with 1-hour P1 SLA.", "evidence": "Section 6: 'ANZ Banking Group — enterprise data warehouse migration to BigQuery, $2.1M, 2021–2022'" }
+        ]
+      }
+    },
+    {
+      "final_rank": 4,
+      "supplier_name": "BrightPath Tech",
+      "submission_date": "2024-07-05",
+      "experience_rating": 2.5,
+      "absolute_score": 42.1,
+      "ppi": 61.23,
+      "detail": {
+        "overall_summary": "BrightPath Tech offers the lowest price at $223K and the fastest delivery at 5 months. However, the proposal scores poorly on security (no ISO 27001 or SOC 2), compliance detail is thin, experience is limited to two small projects, and the support model covers business hours only. The technical approach uses basic batch processing with no streaming capability.",
+        "risks": [
+          "No ISO 27001 or SOC 2 certifications — likely a procurement blocker",
+          "Limited experience: only 2 prior projects at $85K and $42K scale",
+          "Business-hours-only support is insufficient for enterprise SLA",
+          "Scope risk: legacy system API discovery deferred"
+        ],
+        "criteria": [
+          { "criterion_id": 1, "criterion_name": "Technical Capability",  "score": 5, "max_score": 10, "weight": 30.0, "benchmark_score": 9, "criterion_gap": -4.0, "relative_performance": 55.56, "justification": "AWS Glue + Redshift is functional but lacks streaming, feature store, and scalability detail.", "evidence": "Section 2: 'We do not use Kafka or streaming as we believe batch processing meets the stated requirements'" },
+          { "criterion_id": 2, "criterion_name": "Implementation Plan",   "score": 6, "max_score": 10, "weight": 20.0, "benchmark_score": 9, "criterion_gap": -3.0, "relative_performance": 66.67, "justification": "5-month plan is ambitious. Risk plan is minimal (weekly stand-ups and Notion).", "evidence": "Section 3: 'Risk plan: weekly stand-ups and a shared project board in Notion'" },
+          { "criterion_id": 3, "criterion_name": "Commercial Value",      "score": 8, "max_score": 10, "weight": 20.0, "benchmark_score": 8, "criterion_gap": 0.0,  "relative_performance": 100.0, "justification": "Lowest total price at $223K. Simple milestone payment structure.", "evidence": "Section 4: 'TOTAL $223,000'" },
+          { "criterion_id": 4, "criterion_name": "Security & Compliance", "score": 2, "max_score": 10, "weight": 20.0, "benchmark_score": 9, "criterion_gap": -7.0, "relative_performance": 22.22, "justification": "No certifications. No pen test. GDPR managed by part-time legal advisor. Self-assessment only.", "evidence": "Section 5: 'We do not currently hold ISO 27001 or SOC 2 certifications but are planning to pursue these in 2025'" },
+          { "criterion_id": 5, "criterion_name": "Support & Experience",  "score": 3, "max_score": 10, "weight": 10.0, "benchmark_score": 9, "criterion_gap": -6.0, "relative_performance": 33.33, "justification": "Business-hours email only. Two small prior projects. No enterprise references.", "evidence": "Section 6: 'Auckland Logistics Co. (Redshift migration, 2023, $85K) and SmallBank Ltd. (data reconciliation tool, 2022, $42K)'" }
+        ]
+      }
+    }
+  ]
+}
