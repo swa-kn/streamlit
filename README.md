@@ -301,3 +301,22 @@ The mock evaluator generates deterministic, score-varied responses based on the 
 - The SQLite database is file-based and suitable for development / demo use.
 - PDF extraction quality depends on the PDF being text-based (not scanned images).
 - The mock LLM produces the same scores for the same supplier name across runs, making tests reproducible.
+
+### Screenshots
+
+<img width="1725" height="958" alt="image" src="https://github.com/user-attachments/assets/99215c68-a594-4ed4-87b0-720b2a5e9a9b" />
+<img width="1726" height="957" alt="image" src="https://github.com/user-attachments/assets/176f77fb-b77a-4cd3-9a95-d1163b5b9c47" />
+<img width="1408" height="385" alt="image" src="https://github.com/user-attachments/assets/001b0362-5ecd-4ae7-a452-d8c7f1eae72a" />
+<img width="1724" height="958" alt="image" src="https://github.com/user-attachments/assets/7865505f-6756-4539-9b1c-25402d3be7be" />
+<img width="1728" height="758" alt="image" src="https://github.com/user-attachments/assets/fef3e5d7-a313-46a5-b78d-3d2f94a7d91c" />
+<img width="1728" height="961" alt="image" src="https://github.com/user-attachments/assets/7da7bb40-f8f2-4da0-ae70-9fe1db07f446" />
+<img width="1728" height="778" alt="image" src="https://github.com/user-attachments/assets/cb2bd234-9942-45a1-a151-1f5a4ebaf269" />
+<img width="1728" height="959" alt="image" src="https://github.com/user-attachments/assets/21a7930e-2b75-4f02-93f5-38239534c316" />
+
+
+
+
+
+
+
+
