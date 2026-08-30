@@ -526,7 +526,7 @@ elif page == "🔍 Scorecard":
     rf_flags   = rj.get("red_flags", [])
 
     st.markdown("### 🚩 Red Flag Analysis")
-    st.caption("Automatically detected — 100% Python, no LLM.")
+    st.caption("Scans proposal text for incomplete, vague, or risky language patterns — deterministic Python, no LLM.")
     rf_c1, rf_c2 = st.columns([1, 3])
     rf_c1.metric("Red Flag Score", rf_score,
                  help="HIGH=3pts · MEDIUM=2pts · LOW=1pt")
@@ -553,7 +553,7 @@ elif page == "🔍 Scorecard":
     st.markdown("### 📊 Criterion-Level Scorecard")
     import pandas as pd
 
-    criteria = rj.get("criteria", [])
+    criteria = rj.get("enriched_criteria", [])
     if not criteria:
         st.warning("No criterion detail available for this supplier.")
         st.stop()   # safe here — st.stop() is outside the suppliers loop, before the criteria loop
@@ -562,9 +562,9 @@ elif page == "🔍 Scorecard":
         name      = cr.get("criterion_name", f"Criterion {cr.get('criterion_id')}")
         score     = cr.get("score", 0)
         max_s     = cr.get("max_score", 10)
-        bench     = cr.get("benchmark_score", 0)
-        gap       = cr.get("criterion_gap", 0)
-        rel       = cr.get("relative_performance", 0)
+        bench     = cr.get("benchmark", 0)
+        gap       = cr.get("gap", 0)
+        rel       = cr.get("relative_pct", 0)
         weight    = cr.get("weight", 0)
         just      = cr.get("justification", "")
         evidence  = cr.get("evidence", "")
