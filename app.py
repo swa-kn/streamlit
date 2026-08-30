@@ -23,7 +23,6 @@ from config import load_env
 load_env()
 
 from db import database as db
-from tools.red_flag_detector import red_flag_score_label
 from db.seed import main as seed_db
 from agents.orchestrator import SupplierInput, run_evaluation
 
@@ -73,9 +72,6 @@ st.markdown("""
     font-style: italic;
     font-size: 0.9em;
   }
-  .rf-high   { background:#fee2e2; border-left:4px solid #dc2626; padding:7px 12px; border-radius:4px; margin:3px 0; font-size:13px; }
-  .rf-medium { background:#ffedd5; border-left:4px solid #ea580c; padding:7px 12px; border-radius:4px; margin:3px 0; font-size:13px; }
-  .rf-low    { background:#fef9c3; border-left:4px solid #ca8a04; padding:7px 12px; border-radius:4px; margin:3px 0; font-size:13px; }
 </style>
 """, unsafe_allow_html=True)
 
@@ -424,8 +420,7 @@ elif page == "🏆 Leaderboard":
         ppi       = r["ppi"]
 
         rj_r     = r.get("result_json") or {}
-        rf_score = rj_r.get("red_flag_score", 0)
-        col_rank, col_info, col_score, col_ppi, col_meta, col_rf = st.columns([1, 3, 2, 2, 2, 2])
+        col_rank, col_info, col_score, col_ppi, col_meta = st.columns([1, 3, 2, 2, 2])
 
         with col_rank:
             st.markdown(
@@ -450,8 +445,6 @@ elif page == "🏆 Leaderboard":
             st.markdown(f"📅 {r['submission_date']}")
             st.markdown(f"⭐ Exp: {r['experience_rating']}")
 
-        with col_rf:
-            st.metric("🚩 Red Flags", red_flag_score_label(rf_score))
 
         st.markdown("---")
 
@@ -519,35 +512,6 @@ elif page == "🔍 Scorecard":
         st.markdown("### ⚠️ Identified Risks")
         for risk in rj["risks"]:
             st.markdown(f"- {risk}")
-
-    # ── Red Flag Analysis ────────────────────────────────────────────────────
-    rf_score   = rj.get("red_flag_score", 0)
-    rf_summary = rj.get("red_flag_summary", "")
-    rf_flags   = rj.get("red_flags", [])
-
-    st.markdown("### 🚩 Red Flag Analysis")
-    st.caption("Scans proposal text for incomplete, vague, or risky language patterns — deterministic Python, no LLM.")
-    rf_c1, rf_c2 = st.columns([1, 3])
-    rf_c1.metric("Red Flag Score", rf_score,
-                 help="HIGH=3pts · MEDIUM=2pts · LOW=1pt")
-    rf_c2.info(rf_summary or "No red flag data available.")
-
-    if rf_flags:
-        cat_icons = {"VAGUE":"💬","PRICING":"💰","COMPLIANCE":"🔒","TIMELINE":"📅","MISSING":"📭"}
-        cats: dict = {}
-        for f in rf_flags:
-            cats.setdefault(f["category"], []).append(f)
-        for cat, items in sorted(cats.items()):
-            icon = cat_icons.get(cat, "🚩")
-            with st.expander(f"{icon} {cat} — {len(items)} flag(s)"):
-                for f in items:
-                    css = f"rf-{f['severity'].lower()}"
-                    st.markdown(
-                        f'<div class="{css}"><strong>[{f["severity"]}]</strong> '
-                        f'{f["description"]}<br><code>{f["match"]}</code></div>',
-                        unsafe_allow_html=True)
-    elif rf_score == 0 and rf_summary:
-        st.success("✅ No red flags detected in this proposal.")
 
     # Per-criterion scorecard
     st.markdown("### 📊 Criterion-Level Scorecard")
