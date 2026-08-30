@@ -296,6 +296,35 @@ elif page == "📤 Supplier Input":
         st.info("Fill in supplier metadata above.")
         st.stop()
 
+    # ── Duplicate checks ──────────────────────────────────────────────────
+    # Check for duplicate filenames
+    seen_filenames = {}
+    for s in supplier_inputs_data:
+        fn = s["filename"]
+        if fn in seen_filenames:
+            st.error(
+                f"❌ Duplicate file detected: **{fn}** is uploaded more than once. "
+                f"Each supplier must have a unique PDF file."
+            )
+            all_valid = False
+        seen_filenames[fn] = True
+
+    # Check for duplicate supplier names
+    seen_names = {}
+    for s in supplier_inputs_data:
+        nm = s["supplier_name"].lower()
+        if nm in seen_names:
+            st.error(
+                f"❌ Duplicate supplier name: **{s['supplier_name']}** appears more than once. "
+                f"Each supplier must have a unique name."
+            )
+            all_valid = False
+        seen_names[nm] = True
+
+    if not all_valid:
+        st.warning("Please fix the duplicate errors above before evaluating.")
+        st.stop()
+
     run_button = st.button(
         f"🚀 Evaluate {len(supplier_inputs_data)} Supplier(s)",
         type="primary",
