@@ -106,9 +106,9 @@ def compute_criterion_metrics(
 
         cr["criterion_name"]       = ac["name"]
         cr["weight"]               = ac["weight"]
-        cr["benchmark_score"]      = benchmark
-        cr["criterion_gap"]        = round(gap, 4)
-        cr["relative_performance"] = round(rel_pct, 4)
+        cr["benchmark"]            = benchmark
+        cr["gap"]                  = round(gap, 4)
+        cr["relative_pct"]         = round(rel_pct, 4)
         enriched.append(cr)
     return enriched
 
@@ -117,14 +117,14 @@ def compute_ppi(enriched_criteria: list[dict]) -> float:
     """
     Compute the weighted Peer Performance Index.
 
-    PPI = sum(relative_performance * weight) / sum(weight)
+    PPI = sum(relative_pct * weight) / sum(weight)
     where weight is the criterion weight percentage.
     """
     total_weight    = sum(cr["weight"] for cr in enriched_criteria)
     if total_weight == 0:
         return 0.0
     weighted_sum    = sum(
-        cr["relative_performance"] * cr["weight"]
+        cr["relative_pct"] * cr["weight"]
         for cr in enriched_criteria
     )
     return round(weighted_sum / total_weight, 4)

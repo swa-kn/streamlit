@@ -553,7 +553,7 @@ elif page == "🔍 Scorecard":
     st.markdown("### 📊 Criterion-Level Scorecard")
     import pandas as pd
 
-    criteria = rj.get("enriched_criteria", [])
+    criteria = rj.get("criteria", [])
     if not criteria:
         st.warning("No criterion detail available for this supplier.")
         st.stop()   # safe here — st.stop() is outside the suppliers loop, before the criteria loop
