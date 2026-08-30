@@ -40,6 +40,7 @@ from tools.ranking_tool import (
     build_tie_break_explanation,
 )
 from agents.evaluation_agent import evaluate_supplier
+from tools.red_flag_detector import scan_for_red_flags
 
 
 # ── Data classes ──────────────────────────────────────────────────────────────
@@ -135,6 +136,10 @@ def run_evaluation(
         _progress(f"{prefix}: Extracting PDF text…")
         proposal_text = extract_text(sup_input.pdf_bytes)
 
+        # 3a.2 — Red flag scan (deterministic Python, no LLM)
+        _progress(f"{prefix}: Scanning for red flags…")
+        rf_result = scan_for_red_flags(proposal_text, sup_input.supplier_name)
+
         # 3b — Call LLM
         _progress(f"{prefix}: Calling LLM for evaluation…")
         llm_raw = evaluate_supplier(
@@ -179,6 +184,9 @@ def run_evaluation(
             "overall_summary":   val_result.evaluation.overall_summary,
             "llm_raw_output":    llm_raw,
             "warnings":          val_result.warnings,
+            "red_flags":         [vars(f) for f in rf_result.red_flags],
+            "red_flag_score":    rf_result.red_flag_score,
+            "red_flag_summary":  rf_result.summary,
         })
 
     # ── Step 4: Absolute weighted scores ─────────────────────────────────────
@@ -224,6 +232,9 @@ def run_evaluation(
             "warnings":          sup["warnings"],
             "benchmarks":        benchmarks,
             "tie_break_explanation": tie_explanation,
+            "red_flags":        sup.get("red_flags", []),
+            "red_flag_score":   sup.get("red_flag_score", 0),
+            "red_flag_summary": sup.get("red_flag_summary", ""),
         }
 
         db.save_supplier_result(
