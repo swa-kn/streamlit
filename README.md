@@ -312,6 +312,7 @@ The mock evaluator generates deterministic, score-varied responses based on the 
 <img width="1728" height="961" alt="image" src="https://github.com/user-attachments/assets/7da7bb40-f8f2-4da0-ae70-9fe1db07f446" />
 <img width="1728" height="778" alt="image" src="https://github.com/user-attachments/assets/cb2bd234-9942-45a1-a151-1f5a4ebaf269" />
 <img width="1728" height="959" alt="image" src="https://github.com/user-attachments/assets/21a7930e-2b75-4f02-93f5-38239534c316" />
+<img width="1427" height="787" alt="image" src="https://github.com/user-attachments/assets/cda3e7dd-75d9-4227-afe0-cfbde61580d8" />
 
 
 
